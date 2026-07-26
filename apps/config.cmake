@@ -1,10 +1,17 @@
 ﻿# 机器人 & 板型 配置
-# 在这里修改 ROBOT / BOARD
+# 默认值在这里改；也可用 -DROBOT=xxx -DBOARD=xxx 覆盖
+# 注意：已配置过的 build 目录以缓存值为准，改本文件默认值不影响旧 build 目录
 
-# 目标机器人 & 板型 (各板级可在 include 前 set 覆盖)
-set(ROBOT "referee_main") # hero / engineer / infantry3 / infantry4 / infantry5 / drone / sentry / darts / customcontrol
-set(BOARD "single")    # single / gimbal / chassis
+# 目标机器人 & 板型
+set(ROBOT "referee_main" CACHE STRING "Target robot")
+set_property(CACHE ROBOT PROPERTY STRINGS hero engineer infantry3 infantry4 infantry5 drone sentry darts customcontrol referee_main)
+set(BOARD "single" CACHE STRING "Board role")
+set_property(CACHE BOARD PROPERTY STRINGS single gimbal chassis)
 
+# 板型校验
+if(NOT BOARD MATCHES "^(single|gimbal|chassis)$")
+    message(FATAL_ERROR "Unknown BOARD '${BOARD}', expected: single / gimbal / chassis")
+endif()
 
 # 加载默认模块配置
 include(${CMAKE_CURRENT_LIST_DIR}/../modules/module_config.cmake)
@@ -34,5 +41,3 @@ set(_enabled ${MODULES_${BOARD_UPPER}})
 foreach(_m ${_enabled})
     set(MODULE_${_m} 1)
 endforeach()
-
-

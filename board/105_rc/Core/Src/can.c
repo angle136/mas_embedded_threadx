@@ -21,7 +21,7 @@
 #include "can.h"
 
 /* USER CODE BEGIN 0 */
-
+CAN_HandleTypeDef hcan1;
 /* USER CODE END 0 */
 
 CAN_HandleTypeDef hcan2;

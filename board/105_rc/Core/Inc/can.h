@@ -1,4 +1,4 @@
-/* USER CODE BEGIN Header */
+﻿/* USER CODE BEGIN Header */
 /**
   ******************************************************************************
   * @file    can.h
@@ -31,7 +31,6 @@ extern "C" {
 /* USER CODE BEGIN Includes */
 
 /* USER CODE END Includes */
-
 extern CAN_HandleTypeDef hcan2;
 
 /* USER CODE BEGIN Private defines */
@@ -49,4 +48,3 @@ void MX_CAN2_Init(void);
 #endif
 
 #endif /* __CAN_H__ */
-
