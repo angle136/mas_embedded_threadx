@@ -1,8 +1,8 @@
-# 机器人 & 板型 配置
+﻿# 机器人 & 板型 配置
 # 在这里修改 ROBOT / BOARD
 
 # 目标机器人 & 板型 (各板级可在 include 前 set 覆盖)
-set(ROBOT "test") # hero / engineer / infantry3 / infantry4 / infantry5 / drone / sentry / darts / customcontrol
+set(ROBOT "referee_main") # hero / engineer / infantry3 / infantry4 / infantry5 / drone / sentry / darts / customcontrol
 set(BOARD "single")    # single / gimbal / chassis
 
 
@@ -34,4 +34,5 @@ set(_enabled ${MODULES_${BOARD_UPPER}})
 foreach(_m ${_enabled})
     set(MODULE_${_m} 1)
 endforeach()
+
 

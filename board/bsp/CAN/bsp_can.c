@@ -49,7 +49,7 @@ static uint8_t g_can2_filter_idx = 14;
 static bool can_config_filter(CAN_HandleTypeDef *hcan, uint32_t rx_id, uint8_t *out_bank_index)
 {
     uint8_t filter_bank;
-    if (hcan->Instance == CAN1)
+   if (hcan->Instance == CAN1)
     {
         if (g_can1_filter_idx >= 14) return false;
         filter_bank = g_can1_filter_idx++;
@@ -209,7 +209,7 @@ Can_Device *BSP_CAN_Device_Init(Can_Device_Init_Config_s *config)
         BSP_MEM_FREE(dev);
         return NULL;
     }
-#elif defined(STM32F407xx) || defined(STM32F105xC)
+#elif defined(STM32F407xx)
     if (!can_config_filter(config->hcan, config->rx_id, &dev->filter_bank_index))
     {
         LOG_E("CAN filter failed");

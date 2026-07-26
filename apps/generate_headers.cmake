@@ -1,4 +1,4 @@
-# 根据 CMake 变量生成 robot_def.h 和 module_config.h
+﻿# 根据 CMake 变量生成 robot_def.h 和 module_config.h
 
 if(NOT DEFINED _generated_dir)
     message(FATAL_ERROR "_generated_dir must be defined before including generate_headers.cmake")
@@ -18,6 +18,7 @@ file(WRITE ${_generated_dir}/robot_def.h
 #define ROBOT_DRONE     6
 #define ROBOT_SENTRY    7
 #define ROBOT_DARTS     8
+#define ROBOT_REFEREE_MAIN 100
 
 /* 当前编译的机器人 — 由 CMake 根据 ROBOT 选项自动生成 */
 #define CURRENT_ROBOT   ROBOT_${ROBOT_UPPER}
@@ -125,3 +126,4 @@ ${_BOARDCOMM_CAN}
 
 #endif /* _MODULE_CONFIG_H_ */
 ")
+
