@@ -95,10 +95,6 @@ if(MODULE_MOTOR)
         MOTOR/SERVO/motor_servo.c
         MOTOR/ZDT_STEPMOTOR/motor_zdt.c
     )
-    # 底盘运动学依赖 MOTOR/DJI 头文件，只在 MOTOR 模块启用时编译
-    if(BOARD STREQUAL "single" OR BOARD STREQUAL "chassis")
-        list(APPEND _module_sources algorithm/chassis_type.c)
-    endif()
     list(APPEND _module_includes
         ${CMAKE_CURRENT_SOURCE_DIR}/MOTOR
         ${CMAKE_CURRENT_SOURCE_DIR}/MOTOR/DJI
