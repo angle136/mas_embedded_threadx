@@ -82,6 +82,10 @@ if(MODULE_SUPERCAP)
 endif()
 
 if(MODULE_MOTOR)
+    # 底盘运动学：只有单板/底盘板才需要
+    if(BOARD STREQUAL "single" OR BOARD STREQUAL "chassis")
+        list(APPEND _module_sources algorithm/chassis_type.c)
+    endif()
     list(APPEND _module_sources
         MOTOR/module_motor.c
         MOTOR/motor_base.c
